@@ -132,7 +132,10 @@ def run_optimization_path_analysis():
     cur_dir = os.path.dirname(os.path.abspath(__file__))
     save_dir_ori = os.path.join(cur_dir, args.save_path)
 
-    sep_modes = ['normal']
+    if args.sep:
+        sep_modes = [args.sep]
+    else:
+        sep_modes = ['normal']  # 默认值
     #problems = ['Ackley','Dejong', 'Michalewicz', 'Rosenbrock','Levy','Rastrigin']
     '''
     problems = ['DAR']
@@ -200,7 +203,7 @@ def run_optimization_path_analysis():
                 # Set different seed for each trial to ensure reproducibility but different results across trials
                 trial_seed = args.seed + t if args.seed is not None else t
             
-
+                print(f"DEBUG: args.problem={args.problem}, args.sep={args.sep}")
                 if args.problem == 'OCM2' or args.problem == 'OCM1':
                     f = ChemistryClass(normalize=False, lamda=args.lamda, seed=trial_seed, sep=args.sep, prob=args.problem)
                 elif args.problem == 'DAR':
